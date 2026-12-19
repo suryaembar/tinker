@@ -1,0 +1,584 @@
+{
+  "rows": [
+    {
+      "model": "gemini-3.8-flash",
+      "task": "hide-sidebar",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 61799,
+      "firstTextMs": 61432,
+      "usage": {
+        "input": 389,
+        "output": 75
+      },
+      "cost": 0.000573,
+      "spec": {
+        "name": "Hide Recommended Stories",
+        "description": "Hides the recommended stories sidebar on Daily News articles.",
+        "matches": [
+          "https://news.example.com/*"
+        ],
+        "css": "aside.recommended { display: none !important; }",
+        "js": ""
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "dark-theme",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 2978,
+      "firstTextMs": 2720,
+      "usage": {
+        "input": 364,
+        "output": 197
+      },
+      "cost": 0.00101175,
+      "spec": {
+        "name": "Blog Dark Theme",
+        "description": "Applies an easy-to-read dark theme across blog posts and cards.",
+        "matches": [
+          "https://blog.example.com/*"
+        ],
+        "css": "body, html { background-color: #121212 !important; color: #e0e0e0 !important; } main.content, .card { background-color: #1e1e1e !important; color: #e0e0e0 !important; border-color: #333333 !important; } h1, h2, h3, h4, h5, h6 { color: #ffffff !important; } p, .lead, span { color: #cccccc !important; } a { color: #8ab4f8 !important; }",
+        "js": ""
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "reading-time",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 3453,
+      "firstTextMs": 3437,
+      "usage": {
+        "input": 380,
+        "output": 246
+      },
+      "cost": 0.0012075,
+      "spec": {
+        "name": "Essay Reading Time",
+        "description": "Calculates and displays the estimated reading time above the essay based on 200 words per minute.",
+        "matches": [
+          "https://essays.example.com/*"
+        ],
+        "css": ".reading-time-badge { font-size: 0.9rem; color: #666; margin-bottom: 1rem; font-family: inherit; }",
+        "js": "const article = document.querySelector('article#essay'); if (article) { const words = article.innerText.trim().split(/\\s+/).filter(Boolean).length; const minutes = Math.max(1, Math.ceil(words / 200)); const badge = document.createElement('div'); badge.className = 'reading-time-badge'; badge.textContent = `${minutes} min read`; const h1 = article.querySelector('h1'); if (h1 && h1.nextSibling) { article.insertBefore(badge, h1.nextSibling); } else { article.prepend(badge); } }"
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "highlight-prices",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 4852,
+      "firstTextMs": 4836,
+      "usage": {
+        "input": 425,
+        "output": 211
+      },
+      "cost": 0.00111,
+      "spec": {
+        "name": "Highlight Expensive Products",
+        "description": "Gives products that cost more than $50 a yellow background.",
+        "matches": [
+          "https://shop.example.com/*"
+        ],
+        "css": ".product.over-50 { background-color: #fff59d !important; }",
+        "js": "function highlightExpensive() { document.querySelectorAll('li.product:not([data-checked])').forEach(item => { item.setAttribute('data-checked', 'true'); const priceEl = item.querySelector('.price'); if (!priceEl) return; const val = parseFloat(priceEl.textContent.replace(/[^0-9.]/g, '')); if (!isNaN(val) && val > 50) { item.classList.add('over-50'); } }); } highlightExpensive(); new MutationObserver(highlightExpensive).observe(document.body, { childList: true, subtree: true });"
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "back-to-top",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 2791,
+      "firstTextMs": 1135,
+      "usage": {
+        "input": 371,
+        "output": 414
+      },
+      "cost": 0.00183075,
+      "spec": {
+        "name": "Scroll to Top Button",
+        "description": "Adds a floating button in the bottom right corner that smoothly scrolls back to the top of the page.",
+        "matches": [
+          "https://docs.example.com/*"
+        ],
+        "css": "#floating-top-btn { position: fixed; bottom: 24px; right: 24px; z-index: 99999; padding: 10px 16px; background-color: #2563eb; color: #ffffff; border: none; border-radius: 9999px; font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15); transition: opacity 0.2s, transform 0.2s; opacity: 0; pointer-events: none; } #floating-top-btn:hover { background-color: #1d4ed8; } #floating-top-btn.visible { opacity: 1; pointer-events: auto; }",
+        "js": "const btn = document.createElement('button'); btn.id = 'floating-top-btn'; btn.textContent = '↑ Top'; btn.setAttribute('aria-label', 'Scroll to top'); btn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); }); document.body.appendChild(btn); const toggleVisibility = () => { if (window.scrollY > 200) { btn.classList.add('visible'); } else { btn.classList.remove('visible'); } }; window.addEventListener('scroll', toggleVisibility, { passive: true }); toggleVisibility();"
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "external-links",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1999,
+      "firstTextMs": 1121,
+      "usage": {
+        "input": 405,
+        "output": 179
+      },
+      "cost": 0.000975,
+      "spec": {
+        "name": "External Links in New Tab",
+        "description": "Automatically opens all external links in a new tab while keeping internal wiki links in the same tab.",
+        "matches": [
+          "https://wiki.example.com/*"
+        ],
+        "css": "",
+        "js": "function updateLinks() { document.querySelectorAll('a[href]').forEach(link => { try { const url = new URL(link.href, window.location.href); if (url.origin !== window.location.origin && link.target !== '_blank') { link.target = '_blank'; link.rel = 'noopener noreferrer'; } } catch (e) {} }); } updateLinks(); const observer = new MutationObserver(updateLinks); observer.observe(document.body, { childList: true, subtree: true });"
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "copy-code",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 3821,
+      "firstTextMs": 3326,
+      "usage": {
+        "input": 382,
+        "output": 443
+      },
+      "cost": 0.00194775,
+      "spec": {
+        "name": "Code Block Copy Button",
+        "description": "Adds a copy button to code blocks to easily copy snippets to the clipboard.",
+        "matches": [
+          "https://dev.example.com/*"
+        ],
+        "css": "pre { position: relative !important; }\n.code-copy-btn { position: absolute; top: 6px; right: 6px; padding: 4px 8px; font-size: 12px; font-family: sans-serif; background: rgba(255, 255, 255, 0.85); color: #333; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; opacity: 0.7; transition: opacity 0.2s, background 0.2s; }\npre:hover .code-copy-btn { opacity: 1; }\n.code-copy-btn:hover { background: #fff; }",
+        "js": "function addCopyButtons() {\n  document.querySelectorAll('pre').forEach(pre => {\n    if (pre.querySelector('.code-copy-btn')) return;\n    const btn = document.createElement('button');\n    btn.className = 'code-copy-btn';\n    btn.textContent = 'Copy';\n    btn.type = 'button';\n    btn.addEventListener('click', () => {\n      const code = pre.querySelector('code') || pre;\n      navigator.clipboard.writeText(code.innerText.trim()).then(() => {\n        btn.textContent = 'Copied!';\n        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);\n      });\n    });\n    pre.appendChild(btn);\n  });\n}\n\naddCopyButtons();\nnew MutationObserver(addCopyButtons).observe(document.body, { childList: true, subtree: true });"
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "sort-table",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 4777,
+      "firstTextMs": 4769,
+      "usage": {
+        "input": 432,
+        "output": 396
+      },
+      "cost": 0.001809,
+      "spec": {
+        "name": "City Table Sorter",
+        "description": "Click any column heading in the cities table to sort rows in ascending order, sorting numbers numerically.",
+        "matches": [
+          "https://data.example.com/cities*"
+        ],
+        "css": "#cities th { cursor: pointer; user-select: none; } #cities th:hover { text-decoration: underline; }",
+        "js": "const table = document.querySelector('table#cities');\nif (table) {\n  const headers = table.querySelectorAll('thead th');\n  const tbody = table.querySelector('tbody');\n  headers.forEach((th, index) => {\n    th.addEventListener('click', () => {\n      const rows = Array.from(tbody.querySelectorAll('tr'));\n      rows.sort((a, b) => {\n        const valA = (a.cells[index]?.textContent || '').trim();\n        const valB = (b.cells[index]?.textContent || '').trim();\n        const numA = parseFloat(valA.replace(/,/g, ''));\n        const numB = parseFloat(valB.replace(/,/g, ''));\n        const isNumA = !isNaN(numA) && !isNaN(valA.replace(/,/g, ''));\n        const isNumB = !isNaN(numB) && !isNaN(valB.replace(/,/g, ''));\n        if (isNumA && isNumB) return numA - numB;\n        return valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' });\n      });\n      rows.forEach(row => tbody.appendChild(row));\n    });\n  });\n}"
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "focus-key",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 2552,
+      "firstTextMs": 2550,
+      "usage": {
+        "input": 411,
+        "output": 212
+      },
+      "cost": 0.00110325,
+      "spec": {
+        "name": "Focus Mode Reader",
+        "description": "Toggles the header, navigation, and footer on and off when pressing F, unless typing in a text field.",
+        "matches": [
+          "https://read.example.com/*"
+        ],
+        "css": "body.focus-mode header#site-header, body.focus-mode nav.menu, body.focus-mode footer { display: none !important; }",
+        "js": "document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'f' && !e.altKey && !e.ctrlKey && !e.metaKey) { const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : ''; if (tag === 'input' || tag === 'textarea' || (document.activeElement && document.activeElement.isContentEditable)) return; document.body.classList.toggle('focus-mode'); } });"
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "hide-spoilers",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 2230,
+      "firstTextMs": 2221,
+      "usage": {
+        "input": 395,
+        "output": 159
+      },
+      "cost": 0.0008925,
+      "spec": {
+        "name": "Spoiler Post Blocker",
+        "description": "Hides any posts containing the word 'spoiler' as you browse and scroll.",
+        "matches": [
+          "https://forum.example.com/*"
+        ],
+        "css": "",
+        "js": "function hideSpoilers() { document.querySelectorAll('.post').forEach(post => { if (post.textContent.toLowerCase().includes('spoiler')) { post.style.display = 'none'; } }); } hideSpoilers(); const observer = new MutationObserver(hideSpoilers); const feed = document.querySelector('#feed') || document.body; observer.observe(feed, { childList: true, subtree: true });"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "hide-sidebar",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 4129,
+      "firstTextMs": 3909,
+      "usage": {
+        "input": 479,
+        "output": 55
+      },
+      "cost": 0.0000754,
+      "spec": {
+        "name": "Hide Recommended Sidebar",
+        "description": "Hides the recommended stories sidebar on Daily News pages.",
+        "matches": [
+          "https://news.example.com/*"
+        ],
+        "css": "aside.recommended { display: none !important; }",
+        "js": ""
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "dark-theme",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1337,
+      "firstTextMs": 446,
+      "usage": {
+        "input": 458,
+        "output": 214
+      },
+      "cost": 0.0001528,
+      "spec": {
+        "name": "Readable Dark Theme",
+        "description": "Applies a comfortable, readable dark theme to this blog site.",
+        "matches": [
+          "https://blog.example.com/*"
+        ],
+        "css": "html, body {\n  background: #15171a !important;\n  color: #e6e8eb !important;\n}\nmain.content {\n  background: #15171a !important;\n  color: #e6e8eb !important;\n}\nmain.content .card {\n  background: #202328 !important;\n  color: #e6e8eb !important;\n  border-color: #383d44 !important;\n}\nmain.content h1 {\n  color: #f4f5f6 !important;\n}\nmain.content p, main.content .lead {\n  color: #d0d4d9 !important;\n}\na {\n  color: #8ab4f8 !important;\n}",
+        "js": ""
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "reading-time",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1395,
+      "firstTextMs": 488,
+      "usage": {
+        "input": 474,
+        "output": 262
+      },
+      "cost": 0.0001784,
+      "spec": {
+        "name": "Article Reading Time",
+        "description": "Shows the estimated article reading time at 200 words per minute.",
+        "matches": [
+          "https://essays.example.com/*"
+        ],
+        "css": "",
+        "js": "(() => {\n  const article = document.querySelector('article#essay');\n  if (!article || article.querySelector('[data-reading-time]')) return;\n  const text = Array.from(article.querySelectorAll('p, li, blockquote, h2, h3'))\n    .map(node => node.innerText || '')\n    .join(' ');\n  const words = text.trim().match(/\\S+/g)?.length || 0;\n  const minutes = Math.max(1, Math.ceil(words / 200));\n  const label = document.createElement('p');\n  label.dataset.readingTime = '';\n  label.textContent = `${minutes} min read`;\n  label.style.cssText = 'margin: 0 0 1em; font-size: 0.9em; color: #666;';\n  const heading = article.querySelector('h1');\n  if (heading) heading.before(label); else article.prepend(label);\n})();"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "highlight-prices",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 2165,
+      "firstTextMs": 1271,
+      "usage": {
+        "input": 498,
+        "output": 315
+      },
+      "cost": 0.00020730000000000002,
+      "spec": {
+        "name": "Highlight Expensive Products",
+        "description": "Gives products priced over $50 a yellow background.",
+        "matches": [
+          "https://shop.example.com/*"
+        ],
+        "css": "",
+        "js": "(() => {\n  const highlight = root => {\n    const products = root.matches?.('li.product') ? [root] : root.querySelectorAll?.('li.product') || [];\n    products.forEach(product => {\n      const price = product.querySelector('.price');\n      const amount = price && parseFloat(price.textContent.replace(/[^\\d.-]/g, ''));\n      if (amount > 50) product.style.setProperty('background-color', 'yellow');\n    });\n  };\n  highlight(document);\n  new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => {\n    if (node.nodeType === Node.ELEMENT_NODE) highlight(node);\n  }))).observe(document.body, { childList: true, subtree: true });\n})();"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "back-to-top",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1360,
+      "firstTextMs": 480,
+      "usage": {
+        "input": 467,
+        "output": 249
+      },
+      "cost": 0.0001712,
+      "spec": {
+        "name": "Back to Top Button",
+        "description": "Adds a floating button in the bottom-right corner that scrolls smoothly to the top of the page.",
+        "matches": [
+          "https://docs.example.com/*"
+        ],
+        "css": "",
+        "js": "(() => {\n  const button = document.createElement('button');\n  button.type = 'button';\n  button.textContent = 'Top';\n  button.setAttribute('aria-label', 'Scroll to top');\n  Object.assign(button.style, {\n    position: 'fixed', bottom: '20px', right: '20px', zIndex: '999999',\n    padding: '10px 16px', border: '0', borderRadius: '6px',\n    background: '#333', color: '#fff', font: 'inherit', cursor: 'pointer',\n    boxShadow: '0 2px 8px rgba(0,0,0,.25)'\n  });\n  button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));\n  document.body.appendChild(button);\n})();"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "external-links",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1011,
+      "firstTextMs": 601,
+      "usage": {
+        "input": 492,
+        "output": 137
+      },
+      "cost": 0.0001177,
+      "spec": {
+        "name": "External Links in New Tabs",
+        "description": "Opens links to other websites in a new tab while leaving links within this site unchanged.",
+        "matches": [
+          "https://wiki.example.com/*"
+        ],
+        "css": "",
+        "js": "document.addEventListener('click', event => { const link = event.target.closest('a[href]'); if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target) return; try { if (new URL(link.href, location.href).origin !== location.origin) link.target = '_blank'; } catch {} }, true);"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "copy-code",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1500,
+      "firstTextMs": 589,
+      "usage": {
+        "input": 474,
+        "output": 307
+      },
+      "cost": 0.0002009,
+      "spec": {
+        "name": "Code Block Copy Buttons",
+        "description": "Adds a button to each code block that copies its code to the clipboard.",
+        "matches": [
+          "https://dev.example.com/*"
+        ],
+        "css": "pre { position: relative; }\npre > button.code-copy-button { position: absolute; top: 8px; right: 8px; padding: 4px 8px; font: inherit; cursor: pointer; }",
+        "js": "for (const pre of document.querySelectorAll('pre')) {\n  if (pre.querySelector('.code-copy-button')) continue;\n  const button = document.createElement('button');\n  button.className = 'code-copy-button';\n  button.type = 'button';\n  button.textContent = 'Copy';\n  button.setAttribute('aria-label', 'Copy code');\n  button.addEventListener('click', async () => {\n    const code = pre.querySelector('code')?.innerText ?? pre.innerText;\n    try {\n      await navigator.clipboard.writeText(code);\n      button.textContent = 'Copied!';\n      setTimeout(() => { button.textContent = 'Copy'; }, 1500);\n    } catch {\n      button.textContent = 'Copy failed';\n      setTimeout(() => { button.textContent = 'Copy'; }, 1500);\n    }\n  });\n  pre.append(button);\n}"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "sort-table",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 2284,
+      "firstTextMs": 1049,
+      "usage": {
+        "input": 519,
+        "output": 460
+      },
+      "cost": 0.00028189999999999997,
+      "spec": {
+        "name": "Sortable City Table",
+        "description": "Click a table heading to sort its column, with numeric values sorted as numbers.",
+        "matches": [
+          "https://data.example.com/cities"
+        ],
+        "css": "#cities thead th { cursor: pointer; }",
+        "js": "(() => {\n  const table = document.querySelector('#cities');\n  const body = table?.tBodies[0];\n  if (!table || !body) return;\n\n  table.querySelectorAll('thead th').forEach((heading, column) => {\n    heading.addEventListener('click', () => {\n      const rows = Array.from(body.rows);\n      const values = rows.map(row => row.cells[column]?.textContent.trim() ?? '');\n      const numeric = values.length > 0 && values.every(value => value !== '' && Number.isFinite(Number(value)));\n      const ascending = heading.dataset.sortDirection !== 'asc';\n\n      rows.sort((a, b) => {\n        const left = a.cells[column]?.textContent.trim() ?? '';\n        const right = b.cells[column]?.textContent.trim() ?? '';\n        const comparison = numeric\n          ? Number(left) - Number(right)\n          : left.localeCompare(right, undefined, { numeric: true, sensitivity: 'base' });\n        return (ascending ? 1 : -1) * comparison;\n      });\n\n      rows.forEach(row => body.appendChild(row));\n      table.querySelectorAll('thead th').forEach(th => delete th.dataset.sortDirection);\n      heading.dataset.sortDirection = ascending ? 'asc' : 'desc';\n    });\n  });\n})();"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "focus-key",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1165,
+      "firstTextMs": 476,
+      "usage": {
+        "input": 500,
+        "output": 165
+      },
+      "cost": 0.0001325,
+      "spec": {
+        "name": "Reader Chrome Toggle",
+        "description": "Press F to hide or restore the header, navigation, and footer unless you are typing in a text field.",
+        "matches": [
+          "https://read.example.com/*"
+        ],
+        "css": "",
+        "js": "(()=>{let hidden=false;document.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='f'||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;const t=e.target;if(t instanceof Element&&(t.matches('input,textarea,select,[contenteditable=\"true\"],[role=\"textbox\"]')||t.isContentEditable))return;hidden=!hidden;for(const el of document.querySelectorAll('#site-header,nav.menu,footer'))el.style.display=hidden?'none':'';});})();"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "hide-spoilers",
+      "run": 1,
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 2520,
+      "firstTextMs": 1655,
+      "usage": {
+        "input": 487,
+        "output": 435
+      },
+      "cost": 0.00026619999999999997,
+      "spec": {
+        "name": "Spoiler Hider",
+        "description": "Hides feed posts containing the word “spoiler,” including posts added later.",
+        "matches": [
+          "https://forum.example.com/*"
+        ],
+        "css": "",
+        "js": "(() => {\n  const hideSpoilers = (root) => {\n    if (root.nodeType === Node.TEXT_NODE) root = root.parentElement;\n    if (!(root instanceof Element)) return;\n    const posts = root.matches('.post') ? [root] : [...root.querySelectorAll('.post')];\n    for (const post of posts) {\n      if (/\\bspoiler\\b/i.test(post.textContent)) post.style.setProperty('display', 'none', 'important');\n    }\n  };\n  hideSpoilers(document.body);\n  new MutationObserver((mutations) => {\n    for (const mutation of mutations) {\n      if (mutation.type === 'characterData') hideSpoilers(mutation.target);\n      else for (const node of mutation.addedNodes) hideSpoilers(node);\n    }\n  }).observe(document.body, { childList: true, subtree: true, characterData: true });\n})();"
+      }
+    }
+  ]
+}

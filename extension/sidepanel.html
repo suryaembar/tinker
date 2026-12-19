@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Tinker</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<main>
+  <form id="form">
+    <label for="request"><h1>What do you want to change?</h1></label>
+    <div id="composer">
+      <textarea id="request" rows="3" placeholder="Describe it in your own words"></textarea>
+      <div class="bar">
+        <select id="model" aria-label="Model"></select>
+        <button id="create" class="primary">Create</button>
+        <button id="stop" type="button" hidden>Stop</button>
+      </div>
+    </div>
+    <label id="page-row" class="switch-row" hidden>
+      <span>Build it for <b id="page-host"></b></span>
+      <input id="use-page" type="checkbox" role="switch" checked>
+    </label>
+  </form>
+
+  <form id="key-form" class="ask" hidden>
+    <label id="key-label" for="api-key"></label>
+    <p class="hint"><a id="key-link" target="_blank">Get a key</a>. It stays in this browser.</p>
+    <div class="bar">
+      <input id="api-key" type="password" autocomplete="off" spellcheck="false" required>
+      <button>Save</button>
+    </div>
+  </form>
+
+  <ul id="ideas" hidden></ul>
+
+  <p id="status" role="status"></p>
+  <p id="error" role="alert"></p>
+
+  <article id="draft" hidden>
+    <button id="discard" class="icon" aria-label="Discard" title="Discard">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+    <h2 id="draft-name"></h2>
+    <p id="draft-description"></p>
+    <p id="draft-matches" class="hint"></p>
+    <ul id="draft-flags" hidden></ul>
+    <details id="draft-details">
+      <summary>Code</summary>
+      <pre id="draft-code" tabindex="0"></pre>
+    </details>
+    <div id="draft-actions" class="bar" hidden>
+      <button id="add" class="primary">Add</button>
+      <button id="try">Try it on this page</button>
+    </div>
+  </article>
+
+  <section id="setup" class="ask" hidden>
+    <p><b>Chrome needs your OK to run these.</b> Turn on “Allow User Scripts” on the next page.</p>
+    <button id="open-details">Open Chrome settings</button>
+  </section>
+
+  <section id="library" hidden>
+    <h2>Your extensions</h2>
+    <ul id="list"></ul>
+  </section>
+</main>
+<script type="module" src="sidepanel.js"></script>
+</body>
+</html>

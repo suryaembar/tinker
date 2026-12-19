@@ -1,0 +1,17 @@
+{
+  "name": "tinker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "eval:check": "node eval/run.mjs --self-check",
+    "keys": "node eval/check-keys.mjs",
+    "eval": "node eval/run.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.2",
+    "playwright": "^1.66.1"
+  }
+}
